@@ -1,1 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for Alvira ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+            margin: 20px auto;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .subtitle { font-size: 1.1rem; font-weight: 300; color: #e0e0e0; margin-bottom: 25px; }
+        .gift-container { margin: 20px auto; cursor: pointer; display: inline-block; }
+        .gift-box { font-size: 80px; animation: pulse 1.8s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15) rotate(8deg); } 100% { transform: scale(1); } }
+        .btn-open {
+            background: linear-gradient(45deg, #bf953f, #aa771c);
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(170, 119, 28, 0.4);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        #surprise-area { display: none; opacity: 0; transition: opacity 1s ease; }
+        .letter-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-top: 3px solid #bf953f;
+            border-bottom: 3px solid #bf953f;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+        }
+        .slideshow-container {
+            width: 100%;
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+            border: 2px solid rgba(191, 149, 63, 0.4);
+            background: rgba(0,0,0,0.2);
+        }
+        .slide { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .slide.active { display: block; }
+        .highlight-text { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #fcf6ba; margin: 20px 0; }
+        .blessings-section-title { font-size: 1.1rem; color: #fcf6ba; margin-top: 25px; margin-bottom: 15px; font-weight: 600; }
+        .blessings-grid { display: flex; flex-direction: column; gap: 12px; }
+        .blessing-card { background: rgba(191, 149, 63, 0.15); border: 1.5px solid rgba(191, 149, 63, 0.5); border-radius: 12px; padding: 15px; cursor: pointer; text-align: left; }
+        .blessing-header { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #fcf6ba; font-size: 0.95rem; }
+        .blessing-detail { display: none; margin-top: 10px; font-size: 0.88rem; color: #eee; line-height: 1.6; border-top: 1px rgba(255,255,255,0.1) solid; padding-top: 8px; }
+        .star { position: fixed; font-size: 20px; pointer-events: none; z-index: 2; animation: floatUp 4s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(105vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
 
+    <div class="container">
+        <h1>Happy Friendship Day ✨</h1>
+        <div class="subtitle">To my most precious friend, Alvira ❤️</div>
+
+        <div id="initial-view">
+            <div class="gift-container" onclick="openSurprise()">
+                <div class="gift-box">🎁</div>
+            </div>
+            <br>
+            <button class="btn-open" onclick="openSurprise()">Reveal Magic ✨</button>
+        </div>
+
+        <div id="surprise-area">
+            <div class="letter-box">
+                Dear Alvira,<br><br>
+                Happy Friendship Day! ✨ On this special day, I wanted to remind you how much your friendship means to me. From the random chats to the meaningful support, you've made every moment better. Having you as my best friend is a privilege, and I'm so grateful for your presence in my life. Cheers to us and many more memories! 🥂💛
+            </div>
+
+            <div class="slideshow-container">
+                <img class="slide active" src="Snapchat-110399719.jpg" alt="Photo 1">
+                <img class="slide" src="Snapchat-342997170.jpg" alt="Photo 2">
+                <img class="slide" src="Snapchat-228034569.jpg" alt="Photo 3">
+            </div>
+
+            <div class="highlight-text">"Forever & Always, My Best Friend" 💖</div>
+
+            <div class="blessings-section-title">✨ Special Blessings For You ✨</div>
+            <div class="blessings-grid">
+                <div class="blessing-card" onclick="revealBlessing(this)">
+                    <div class="blessing-header"><span>🌸 Endless Happiness</span><span style="color:#bf953f;">Tap to Open ✨</span></div>
+                    <div class="blessing-detail">May your life always be filled with genuine laughter, beautiful moments, and pure joy. You deserve all the happiness in the world! 💖</div>
+                </div>
+                <div class="blessing-card" onclick="revealBlessing(this)">
+                    <div class="blessing-header"><span>🌟 Success & Good Health</span><span style="color:#bf953f;">Tap to Open ✨</span></div>
+                    <div class="blessing-detail">May you achieve every single dream you wish for and always stay healthy, strong, and confident in everything you do! 🚀</div>
+                </div>
+                <div class="blessing-card" onclick="revealBlessing(this)">
+                    <div class="blessing-header"><span>🤍 Peace & Strength</span><span style="color:#bf953f;">Tap to Open ✨</span></div>
+                    <div class="blessing-detail">May peace always surround your heart. No matter how hard things get, may you always find the strength to shine bright! ✨</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openSurprise() {
+            document.getElementById('initial-view').style.display = 'none';
+            var surprise = document.getElementById('surprise-area');
+            surprise.style.display = 'block';
+            surprise.style.opacity = '1';
+            
+            startSlideshow();
+            startFloatingIcons();
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+            }
+        }
+
+        function revealBlessing(card) {
+            var detail = card.querySelector('.blessing-detail');
+            var status = card.querySelector('.blessing-header span:last-child');
+            detail.style.display = 'block';
+            card.style.background = 'rgba(191, 149, 63, 0.3)';
+            status.innerText = 'Revealed ❤️';
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 40, spread: 50, origin: { y: 0.8 } });
+            }
+        }
+
+        function startSlideshow() {
+            var slides = document.querySelectorAll('.slide');
+            var index = 0;
+            setInterval(function() {
+                slides[index].classList.remove('active');
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('active');
+            }, 3000);
+        }
+
+        function startFloatingIcons() {
+            var icons = ['⭐', '✨', '💖', '❤️'];
+            setInterval(function() {
+                var icon = document.createElement('div');
+                icon.className = 'star';
+                icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(icon);
+                setTimeout(function() { icon.remove(); }, 4000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
